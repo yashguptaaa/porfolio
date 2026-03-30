@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-canvas: #f4f4f8;
+  --color-canvas-muted: #e8e8f0;
+  --color-ink: #0d0d14;
+  --color-ink-muted: #3d3d4d;
+}
+
+.dark {
+  --color-canvas: #0d0d14;
+  --color-canvas-muted: #14141f;
+  --color-ink: #f4f4f8;
+  --color-ink-muted: #a8a8bc;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  color: var(--color-ink);
+  background-color: var(--color-canvas);
+}
+
+@media (min-width: 1024px) {
+  body.cursor-glow-active {
+    cursor: none;
+  }
+}
+
+/* Noise overlay (SVG fractal noise, ~4% opacity) */
+.noise-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 1;
+}
+
+.glass-panel {
+  @apply rounded-2xl border border-slate-200/80 bg-white/70 shadow-lg shadow-slate-200/40 backdrop-blur-xl;
+}
+
+.dark .glass-panel {
+  @apply border-white/10 bg-white/[0.04] shadow-none;
+}
+
+.text-gradient {
+  @apply bg-gradient-to-r from-accent via-accent-glow to-teal-highlight bg-clip-text text-transparent;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
